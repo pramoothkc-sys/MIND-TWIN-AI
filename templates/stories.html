@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stories & Check-ins — MindTwin AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background:var(--cream);">
+
+  <nav class="nav">
+    <a href="/" class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-name">MindTwin AI<span>Your Mind. Your Twin.</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#snapshot">How it works</a>
+      <a href="/stories" style="color:var(--lavender-2); font-weight:700;">Stories</a>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <a href="/" class="btn btn-primary btn-sm">← Return to App</a>
+    </div>
+  </nav>
+
+  <section id="stories" style="padding-top:60px;">
+    <div class="section-head">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Real Check-ins & Stories</div>
+      <h2>Small steps, told honestly</h2>
+      <p>Explore real user reflections and check-ins shared by MindTwin AI community members.</p>
+    </div>
+
+    <div class="testi-strip">
+      {% for story in stories %}
+      <div class="testi-card">
+        <span class="testi-badge">{{ story.mood }}</span>
+        <p>"{{ story.quote }}"</p>
+        <div class="testi-who">
+          <div class="tw-ava" style="background: {{ story.avatar_gradient }};">
+            {{ story.name[0] }}
+          </div>
+          <div>
+            <b>{{ story.name }}</b>
+            <span>{{ story.role }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="share-story-box">
+      <h3>Share Your Story 💜</h3>
+      <p>Write your daily check-in reflection to inspire others in the MindTwin AI community.</p>
+      <form class="story-form" onsubmit="return submitUserStory(event)">
+        <input type="text" id="storyName" placeholder="Your name (optional)" />
+        <select id="storyMood" style="padding:12px; border-radius:12px; border:1.5px solid var(--line); font-family:inherit; background:var(--cream);">
+          <option value="Calm">Mood: Calm</option>
+          <option value="Reflective">Mood: Reflective</option>
+          <option value="Grateful">Mood: Grateful</option>
+          <option value="Energized">Mood: Energized</option>
+        </select>
+        <textarea id="storyQuote" rows="3" placeholder="Write your story here..." required></textarea>
+        <button type="submit" class="btn btn-primary">Share Story ✨</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
